@@ -34,7 +34,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       run_id: ${{ steps.wait_ci.outputs.run_id }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.BACKEND_RELEASE_TOKEN }}
           ref: ${{ inputs.branch || 'master' }}
@@ -236,7 +236,7 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.release.outputs.tag }}
 
